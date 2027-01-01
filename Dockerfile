@@ -4,7 +4,7 @@
 ARG PYTHON_VERSION=3.12
 
 # --- build: resolve the locked dependencies and install the package into /app/.venv
-FROM ghcr.io/astral-sh/uv:0.13 AS uv
+FROM ghcr.io/astral-sh/uv:0.14 AS uv
 FROM python:${PYTHON_VERSION}-slim AS build
 COPY --from=uv /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
